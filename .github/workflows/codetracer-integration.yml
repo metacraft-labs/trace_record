@@ -24,7 +24,7 @@ jobs:
 
     steps:
       - name: Checkout trace_record
-        uses: actions/checkout@v5
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:
           path: trace_record
 
@@ -37,7 +37,7 @@ jobs:
           fi
 
       - name: Setup Nix and Git authentication
-        uses: metacraft-labs/metacraft-github-actions/setup-nix@dev
+        uses: metacraft-labs/metacraft-github-actions/setup-nix@24155c68b2084a6fc60767c203e3d1d8505198ca # dev
         with:
           gh-token: ${{ secrets.GH_READ_METACRAFT_PRIVATE_REPOS }}
           substituters: ${{ vars.SUBSTITUTERS }}
@@ -70,7 +70,7 @@ jobs:
           echo "Resolved wasm-recorder ref: $WR_REF"
 
       - name: Clone codetracer
-        uses: metacraft-labs/metacraft-github-actions/clone-repo@dev
+        uses: metacraft-labs/metacraft-github-actions/clone-repo@24155c68b2084a6fc60767c203e3d1d8505198ca # dev
         with:
           repo: metacraft-labs/codetracer
           ref: ${{ steps.resolve-refs.outputs.codetracer_ref }}
@@ -79,7 +79,7 @@ jobs:
           submodules: 'true'
 
       - name: Clone wasm-recorder
-        uses: metacraft-labs/metacraft-github-actions/clone-repo@dev
+        uses: metacraft-labs/metacraft-github-actions/clone-repo@24155c68b2084a6fc60767c203e3d1d8505198ca # dev
         with:
           repo: metacraft-labs/codetracer-wasm-recorder
           ref: ${{ steps.resolve-refs.outputs.wasm_recorder_ref }}
@@ -132,7 +132,7 @@ jobs:
 
       - name: Upload test logs
         if: failure()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: codetracer-integration-logs
           path: codetracer/target/
